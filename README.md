@@ -1,13 +1,20 @@
 # BasketEvent
 
+Official implementation of **BasketEvent: Understanding Who Did What and When in Basketball Videos** (BMVC 2026)
+
 [*Yu Zhang*](https://github.com/zhangyu2003/),
 [*Jiayuan Rao*](https://jyrao.github.io/),
 [*Haoning Wu*](https://haoningwu3639.github.io/),
 [*Weidi Xie*](https://weidixie.github.io/)
 
+
+
 <div style="line-height: 1;">
   <a href="https://zhangyu2003.github.io/BasketEvent/" target="_blank" style="margin: 2px;">
     <img alt="Website" src="https://img.shields.io/badge/Website🌐-BasketEvent-536af5?color=536af5&logoColor=white" style="display: inline-block; vertical-align: middle;"/>
+  </a>
+  <a href="https://arxiv.org/abs/2607.21267" target="_blank" style="margin: 2px;">
+    <img alt="Arxiv" src="https://img.shields.io/badge/Arxiv📄-BasketEvent-red?logo=%23B31B1B" style="display: inline-block; vertical-align: middle;"/>
   </a>
 </div>
 
