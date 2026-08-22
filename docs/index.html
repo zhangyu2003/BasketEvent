@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -210,8 +210,19 @@
               <span class="author-block"><sup>1</sup>School of Artificial Intelligence, Shanghai Jiao Tong University</span>
             </div>
 
+            <div class="publication-venue">BMVC 2026</div>
+
             <div class="column has-text-centered">
               <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2607.21267" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
                 <span class="link-block">
                   <a href="https://github.com/zhangyu2003/BasketEvent" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
@@ -243,6 +254,10 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
+      <!-- <video controls playsinline preload="metadata" style="display: block; width: 100%; margin-bottom: 2rem; border-radius: 8px;">
+        <source src="static/images/demo.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video> -->
       <img src="static/images/overview.png" alt="Overview of the BasketEvent benchmark and task pipeline">
       <h2 class="subtitle has-text-centered">
         Overview of the proposed task and <b>PlayNet</b>. Given an input basketball video, our framework answers three player-centric questions: who performs the event, what event occurs, and when the key evidence appears.
@@ -260,7 +275,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Comprehensive basketball video understanding requires resolving not only <em>what</em> event occurs, but also <em>who</em> is responsible and <em>when</em> the key evidence appears. However, existing methods typically treat spatial perception and semantic recognition as isolated tasks, failing to ground events to individual players or pinpoint their temporal boundaries within complex collective dynamics. To bridge this gap, we introduce <strong>BasketEvent</strong>, a player-centric basketball event understanding dataset curated from real NBA broadcasts. In BasketEvent, event labels are grounded to the responsible players, and a manually annotated subset of 1,000 samples with precise event intervals is provided to evaluate temporal evidence localization. Based on this data, we propose <strong>PlayNet</strong>, a player-centric reasoning framework that maps basketball videos to player-level event predictions with temporal evidence. Concretely, PlayNet tracks key entities, associates player identities, and reasons about events by modeling player-player, player-ball, and global court interactions, while aggregating sparse temporal evidence via gated pooling. Extensive experiments demonstrate that PlayNet significantly outperforms representative video-level and crop-based baselines, proving the superiority of player-centric modeling for fine-grained sports video understanding. Our data, code, and models will be made publicly available.
+            Comprehensive basketball video understanding requires resolving not only <em>what</em> event occurs, but also <em>who</em> is responsible and <em>when</em> the key evidence appears. However, existing methods typically treat spatial perception and semantic recognition as isolated tasks, failing to ground events to individual players or pinpoint their temporal boundaries within complex collective dynamics. To bridge this gap, we introduce <strong>BasketEvent</strong>, a player-centric basketball event understanding dataset curated from real NBA broadcasts. In BasketEvent, event labels are grounded to the responsible players, and a manually annotated subset of 998 samples with precise event intervals is provided to evaluate temporal evidence localization. Based on this data, we propose <strong>PlayNet</strong>, a player-centric reasoning framework that maps basketball videos to player-level event predictions with temporal evidence. Concretely, PlayNet tracks key entities, associates player identities, and reasons about events by modeling player-player, player-ball, and global court interactions, while aggregating sparse temporal evidence via gated pooling. Extensive experiments demonstrate that PlayNet significantly outperforms representative video-level and crop-based baselines, proving the superiority of player-centric modeling for fine-grained sports video understanding. Our data, code, and models will be made publicly available.
           </p>
         </div>
       </div>
@@ -325,19 +340,25 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Main Results</h2>
+        <h3 class="title is-4">Player-level Event Recognition</h3>
         <div class="content has-text-justified">
           <p>
-            We compare <strong>PlayNet</strong> with representative crop-based video baselines, including <strong>R3D</strong>, <strong>SlowFast</strong>, and <strong>TimeSformer</strong>. PlayNet consistently achieves the best recognition performance on BasketEvent, improving F1-score from <strong>0.456</strong> to <strong>0.682</strong> and Rec@1 from <strong>0.445</strong> to <strong>0.701</strong> over the strongest baseline.
-          </p>
-          <p>
-            These results show that player-centric reasoning is more effective than isolated player crops. PlayNet also achieves <strong>0.424</strong> Hit@0.3 and <strong>0.380</strong> Hit@0.5 for localizing <em>when</em> key evidence appears.
+            <strong>PlayNet</strong> consistently achieves the best performance across all recognition metrics. Compared with the strongest interaction-aware baseline, <strong>GroupFormer</strong>, PlayNet improves the macro F1-score from <strong>0.555</strong> to <strong>0.669</strong> and Rec@1 from <strong>0.572</strong> to <strong>0.700</strong>. It also reaches <strong>0.888</strong> Rec@3 and <strong>0.953</strong> Rec@5, demonstrating the effectiveness of jointly modeling global court context, player-player interactions, and player-ball dynamics.
           </p>
         </div>
+        <img src="static/images/result_recognition.png" alt="Player-level event recognition results on the BasketEvent test set" loading="lazy">
       </div>
     </div>
+
     <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <img src="static/images/result1.png" alt="Main quantitative comparison between PlayNet and baseline methods" loading="lazy">
+      <div class="column is-four-fifths has-text-centered">
+        <h3 class="title is-4">Temporal Evidence Grounding</h3>
+        <div class="content has-text-justified">
+          <p>
+            On the manually annotated temporal subset, PlayNet achieves end-to-end Hit@0.1/0.3/0.5 scores of <strong>0.448/0.284/0.138</strong>, clearly outperforming the training-free selectors and zero-shot VLMs. When evaluated only on correctly recognized events, it obtains TP-only Hit@0.1/0.3/0.5 scores of <strong>0.608/0.385/0.187</strong>. These results show that the learned clip-level gates capture meaningful coarse temporal evidence without explicit temporal-boundary supervision, while precise localization remains challenging.
+          </p>
+        </div>
+        <img src="static/images/result_temporal.png" alt="Temporal evidence grounding results on the manually annotated BasketEvent subset" loading="lazy">
       </div>
     </div>
   </div>
@@ -358,7 +379,7 @@
         <h3 class="title is-4">Component Ablation</h3>
         <div class="content has-text-justified">
           <p>
-            Removing key components consistently hurts recognition performance. Compared with the simple <strong>ROI+Gate</strong> baseline, full <strong>PlayNet</strong> improves F1-score from <strong>0.520</strong> to <strong>0.682</strong>, showing the importance of global context, player-player interaction, and ball dynamics.
+            Removing key components consistently hurts recognition performance. Compared with the simple <strong>ROI+Gate</strong> baseline, full <strong>PlayNet</strong> improves F1-score from <strong>0.498</strong> to <strong>0.669</strong>, showing the importance of global context, player-player interaction, and ball dynamics.
           </p>
         </div>
         <img src="static/images/result2.png" alt="Component ablation results of PlayNet" loading="lazy">
